@@ -26,7 +26,7 @@ npx vitest run -t "テスト名"          # 名前で絞り込み
 
 - Next.js 16（App Router）＋ React 19 ＋ TypeScript。インポートは `@/`（リポジトリのルート起点、`src/` なし）。
 - Tailwind CSS v4（`app/globals.css` の `@import "tailwindcss"` のみ。tailwind.config は無い）。
-- Vitest：`vitest.config.ts` で `**/*.test.ts` を node 環境で実行。
+- Vitest：`vitest.config.mts` で `**/*.test.ts` を node 環境で実行。
 - サーバー・DB・外部API・ログインは使わない。データは localStorage のみ。公開先は Vercel。
 - アニメーションは外部ライブラリを使わず、CSSと標準のJavaScriptで書く。`prefers-reduced-motion` が有効なら演出を簡略化する（FR-06）。
 

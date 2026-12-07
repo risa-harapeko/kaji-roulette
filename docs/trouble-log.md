@@ -1,0 +1,16 @@
+# つまずきの記録
+
+## 2026-12-07 Vitest がインストールできない
+- 起きたこと：`npm install -D vitest` が ERESOLVE で失敗した。
+- 原因：create-next-app が入れた `@types/node@^20` が、Vitest 5 の求める `^22 || >=24` に合わなかった。
+- 直し方：`@types/node` を `^24` に上げてからインストールした。
+
+## 2026-12-07 tsc で `LayoutProps` が見つからない
+- 起きたこと：`npx tsc --noEmit` で `Cannot find name 'LayoutProps'` が出た。
+- 原因：`LayoutProps` などの型は `.next/types` に生成されるが、`.next` が無い状態で実行した。
+- 直し方：先に `npm run build`（または `npm run dev`）を一度実行してから型チェックする。
+
+## 2026-12-08 Vitest の設定ファイルについての警告
+- 起きたこと：`npm test` で「ESM syntax in a file loaded as CommonJS (vitest.config.ts)」という警告が出た。
+- 原因：package.json に `"type": "module"` が無いため、`.ts` の設定ファイルが CommonJS 扱いになる（将来の Vite では使えなくなる）。
+- 直し方：設定ファイルの名前を `vitest.config.mts` に変えた。
