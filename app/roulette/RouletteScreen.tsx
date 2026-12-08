@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useLayoutEffect, useState } from "react";
 import { StorageNotice } from "@/components/StorageNotice";
 import { useStoredData } from "@/components/useStoredData";
@@ -14,7 +13,6 @@ import { SpinStage } from "./SpinStage";
 type Spun = { assignments: Assignment[]; saved: boolean };
 
 export function RouletteScreen() {
-  const router = useRouter();
   const data = useStoredData();
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [redoing, setRedoing] = useState(false);
@@ -42,7 +40,6 @@ export function RouletteScreen() {
     const saved = storage.saveTodayResult(result);
     setSpun({ assignments: result.assignments, saved });
     setRedoing(false);
-    if (saved) router.push("/today");
   }
 
   function content(stored: NonNullable<typeof data>) {
@@ -51,6 +48,7 @@ export function RouletteScreen() {
         <SpinStage
           assignments={spun.assignments}
           names={stored.settings.names}
+          saved={spun.saved}
         />
       );
     }

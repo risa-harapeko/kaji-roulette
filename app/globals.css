@@ -107,12 +107,20 @@
     border-color: var(--color-danger);
   }
 
+  .pop {
+    animation: pop 0.3s ease-out;
+  }
+
   .error-text {
     color: var(--color-danger);
     font-weight: 700;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .pop {
+      animation: none;
+    }
+
     .btn {
       transition: none;
     }
@@ -120,5 +128,12 @@
     .btn:active:not(:disabled) {
       transform: none;
     }
+  }
+}
+
+/* 担当が決まったときに弾む */
+@keyframes pop {
+  50% {
+    transform: scale(1.3);
   }
 }
