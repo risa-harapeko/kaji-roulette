@@ -11,7 +11,19 @@ export type StoredData = {
   canSave: boolean;
 };
 
-const subscribe = () => () => {};
+const listeners = new Set<() => void>();
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+};
+
+/** 同じページで保存したあとに呼んで、描き直す */
+export function refreshStoredData() {
+  listeners.forEach((listener) => listener());
+}
 
 // 文字列で返すと、内容が変わったときだけ描き直される
 const getSnapshot = () =>
