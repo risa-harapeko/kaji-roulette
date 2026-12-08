@@ -19,3 +19,8 @@
 - 起きたこと：`npm run start` を裏で実行して停止しても、ポート3100が応答し続けた。
 - 原因：停止されたのは npm 側だけで、子プロセスの `next start` が残った（Windows）。
 - 直し方：`Get-NetTCPConnection -LocalPort 3100` でプロセスIDを調べ、`Stop-Process` で止めた。
+
+## 2026-12-08 公開URLがVercelのログイン画面になる
+- 起きたこと：デプロイは成功したが、共有したURLを開くとログインを求められた。
+- 原因：本番の公開ドメインが割り当てられておらず、デプロイごとのURL（本人だけ閲覧可）しか無かった。
+- 直し方：Vercelの「Domains」で `futari-kaji-roulette.vercel.app` を追加し、Production につないだ。
