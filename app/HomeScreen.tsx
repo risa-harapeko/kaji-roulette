@@ -8,6 +8,13 @@ import { homeStatus, type HomeStatus } from "@/lib/home";
 
 const MENU = [
   {
+    href: "/chores",
+    icon: "📝",
+    label: "家事リスト",
+    description: "名前と家事を登録する",
+    recommendedWhen: "setup",
+  },
+  {
     href: "/roulette",
     icon: "🎯",
     label: "ルーレット",
@@ -20,13 +27,6 @@ const MENU = [
     label: "今日の結果",
     description: "担当を見てチェック",
     recommendedWhen: "result",
-  },
-  {
-    href: "/chores",
-    icon: "📝",
-    label: "家事リスト",
-    description: "名前と家事を登録する",
-    recommendedWhen: "setup",
   },
 ] as const;
 
