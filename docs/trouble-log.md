@@ -14,3 +14,8 @@
 - 起きたこと：`npm test` で「ESM syntax in a file loaded as CommonJS (vitest.config.ts)」という警告が出た。
 - 原因：package.json に `"type": "module"` が無いため、`.ts` の設定ファイルが CommonJS 扱いになる（将来の Vite では使えなくなる）。
 - 直し方：設定ファイルの名前を `vitest.config.mts` に変えた。
+
+## 2026-12-08 確認用サーバーが止まらずに残った
+- 起きたこと：`npm run start` を裏で実行して停止しても、ポート3100が応答し続けた。
+- 原因：停止されたのは npm 側だけで、子プロセスの `next start` が残った（Windows）。
+- 直し方：`Get-NetTCPConnection -LocalPort 3100` でプロセスIDを調べ、`Stop-Process` で止めた。

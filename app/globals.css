@@ -1,1 +1,124 @@
 @import "tailwindcss";
+
+/* 色はここにまとめる（全ページ共通） */
+@theme {
+  --color-bg: #fff6d5;
+  --color-ink: #2b1b4e;
+  --color-card: #ffffff;
+  --color-primary: #7c3aed;
+  --color-primary-soft: #ede4ff;
+  /* A＝★ オレンジ系 */
+  --color-person-a: #c2410c;
+  --color-person-a-soft: #ffe8d6;
+  /* B＝● 青緑系 */
+  --color-person-b: #0f766e;
+  --color-person-b-soft: #d5f5f0;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .heading {
+    font-size: 1.875rem;
+    line-height: 1.25;
+    font-weight: 900;
+  }
+
+  .subheading {
+    font-size: 1.375rem;
+    line-height: 1.3;
+    font-weight: 900;
+  }
+
+  .card {
+    background-color: var(--color-card);
+    border: 3px solid var(--color-ink);
+    border-radius: 1.25rem;
+    box-shadow: 0 5px 0 var(--color-ink);
+    padding: 1rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 3rem;
+    min-width: 3rem;
+    padding: 0.5rem 1.25rem;
+    border: 3px solid var(--color-ink);
+    border-radius: 9999px;
+    box-shadow: 0 4px 0 var(--color-ink);
+    background-color: var(--color-card);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+      transform 0.1s,
+      box-shadow 0.1s;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--color-ink);
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    border-style: dashed;
+    box-shadow: none;
+    opacity: 0.55;
+  }
+
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .btn-danger {
+    background-color: var(--color-danger);
+    color: #ffffff;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 0.875rem;
+    border: 3px solid var(--color-ink);
+    border-radius: 0.875rem;
+    background-color: var(--color-card);
+    /* 16px 以上にして、iPhone の自動拡大を防ぐ */
+    font-size: 1.125rem;
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  .error-text {
+    color: var(--color-danger);
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn {
+      transition: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: none;
+    }
+  }
+}
